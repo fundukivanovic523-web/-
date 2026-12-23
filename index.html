@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCIC · Sample Passport Application</title>
+<style>
+body::before {
+    content: "MADE BY FUNDUK IVANOVICH";
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: rgba(0, 0, 0, 0.055);
+    transform: rotate(-30deg);
+    pointer-events: none;
+    z-index: 9999;
+    white-space: pre-wrap;
+    word-spacing: 45px;
+    line-height: 120px;
+    text-align: center;
+    background-image: repeating-linear-gradient(
+        transparent 0px,
+        transparent 110px,
+        rgba(0,0,0,0.055) 111px,
+        transparent 112px
+    );
+}
+:root{--green:#0b3d2e;--green2:#0e4a38;--gold:#e8bd45;--ink:#24312d;--muted:#6b7772;--line:#dfe5e2;--paper:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.topbar{height:38px;background:#151a18;color:#f4f6f5;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1180px)/2));font-size:12px}
+.flag{display:inline-flex;width:24px;height:16px;vertical-align:middle;margin-right:9px;flex-direction:column;border:1px solid #ffffff55}.flag i{height:33.333%;background:#111}.flag i:nth-child(2){background:#f4d03f}.flag i:nth-child(3){background:#d92332}.toplinks{display:flex;gap:22px;color:#d9dfdc}
+.site-header{background:linear-gradient(110deg,var(--green),var(--green2));border-bottom:4px solid var(--gold);color:white}.header-inner{max-width:1180px;margin:auto;padding:22px 24px;display:flex;align-items:center;gap:16px}
+.emblem{width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:27px;flex:none;box-shadow:inset 0 0 0 4px #ffffff12}
+.brand h1{font-size:21px;line-height:1.2;margin:0 0 5px;font-weight:650}.brand p{margin:0;color:#d3e1da;font-size:13px}.sample-badge{margin-left:auto;border:1px solid #e8bd45aa;border-radius:20px;padding:8px 13px;color:#ffe08a;font-size:11px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+nav{background:#fff;border-bottom:1px solid var(--line)}.nav-inner{max-width:1180px;margin:auto;padding:0 24px;display:flex;gap:26px;overflow-x:auto;white-space:nowrap}.nav-inner a{padding:16px 0 13px;font-size:13px;color:#56635d;border-bottom:3px solid transparent}.nav-inner a.active{color:var(--green);font-weight:700;border-color:var(--gold)}
+.hero{max-width:1180px;margin:26px auto 22px;padding:28px 32px;border-radius:12px;background:linear-gradient(110deg,#0b3d2e,#17634a);color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 8px 22px #173c2b18}
+.hero h2{font-size:25px;margin:0 0 7px}.hero p{margin:0;color:#d7e5dd;font-size:13px}.step-pill{border:1px solid #f1d16c99;color:#ffe18a;border-radius:30px;padding:10px 15px;font-size:11px;font-weight:700;white-space:nowrap}
+.layout{max-width:1180px;margin:0 auto 38px;padding:0 24px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.8fr);gap:22px;align-items:start}
+.panel,.status-card{background:white;border:1px solid var(--line);border-radius:11px;box-shadow:0 3px 12px #1a33250a}.panel{padding:25px}.panel-heading{margin:0 0 5px;font-size:19px;color:#1d3028}.subheading{margin:0 0 23px;color:var(--muted);font-size:13px}
+.steps{display:flex;align-items:center;gap:10px;margin:0 0 27px}.step{display:flex;align-items:center;gap:8px;color:#87918c;font-size:12px;font-weight:600}.step .num{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#edf1ef;color:#65716b;font-size:11px}.step.active{color:var(--green)}.step.active .num{background:var(--green);color:#fff}.step-line{height:1px;background:#dfe5e2;flex:1;min-width:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.field label{display:block;font-size:10px;letter-spacing:.075em;color:#69756f;font-weight:750;margin-bottom:8px}.required{color:#c83b36}.field input,.field select{width:100%;height:44px;border:1px solid #d7dfda;border-radius:6px;background:#fff;padding:0 12px;font:14px inherit;color:#28352f;outline:none}.field input:focus,.field select:focus{border-color:#43856a;box-shadow:0 0 0 3px #0b3d2e12}.form-actions{display:flex;gap:10px;margin-top:24px}.btn{border:0;border-radius:6px;padding:12px 18px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s,filter .15s}.btn-green{background:var(--green);color:white}.btn-gray{background:#edf0ee;color:#47534d}.btn-gold{background:#e8bd45;color:#26342d}.btn-blue{background:#232896;color:#fff}.btn:hover{filter:brightness(.94)}.btn:active{transform:scale(.97)}
+.status-card{padding:21px;margin-bottom:15px}.status-card h3{font-size:16px;margin:0 0 16px}.status-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #edf0ee;font-size:12px}.status-row:last-child{border:0;padding-bottom:0}.status-row span:first-child{color:#738079}.status-row strong{font-weight:650;text-align:right}.status-badge{background:#fff2cf;color:#946600;border-radius:20px;padding:5px 9px;font-size:10px}
+.info-item{display:flex;gap:13px;padding:16px;background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:10px}.info-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:#edf5f0;color:var(--green);font-size:17px;flex:none}.info-item strong{display:block;font-size:12px;margin:1px 0 4px}.info-item p{margin:0;color:#77827c;font-size:11px;line-height:1.4}
+#issued{display:none;max-width:1180px;margin:0 auto 42px;padding:0 24px}#issued.visible{display:block}.issued-panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:25px;overflow:hidden}.issued-panel h2{font-size:19px;margin:0 0 5px}.issued-panel .intro{font-size:12px;color:var(--muted);margin:0 0 22px}
+.passport-stage{min-height:430px;display:flex;align-items:center;justify-content:center;perspective:1400px;padding:20px 0 30px;overflow:hidden}
+.passport{position:relative;width:min(760px,100%);height:430px;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.75,.2,1);filter:drop-shadow(0 16px 20px #17251d25)}
+.passport.open{transform:none}
+.cover{position:absolute;inset:0 auto 0 0;width:100%;height:100%;border-radius:9px;background:linear-gradient(135deg,#092e24,#104b38 65%,#082d23);border:2px solid #b18a32;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e6c36a;backface-visibility:hidden;z-index:3;transform-origin:left center;transition:transform 1s cubic-bezier(.2,.75,.2,1);box-shadow:inset 0 0 0 7px #d5b45a20,inset 0 0 0 9px #d5b45a50;cursor:pointer}
+.passport.open .cover{transform:rotateY(-165deg);pointer-events:none}
+.cover .seal{width:74px;height:74px;border:2px solid #d8b65c;border-radius:50%;display:grid;place-items:center;font-size:36px;margin-bottom:22px}.cover .country{font-family:Georgia,serif;letter-spacing:.25em;font-size:23px}.cover .pass-title{font-family:Georgia,serif;letter-spacing:.18em;font-size:16px;margin-top:10px}.cover .cover-hint{position:absolute;bottom:27px;font:700 10px "Segoe UI",sans-serif;letter-spacing:.2em;color:#e8d69c}
+.spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;border-radius:8px;overflow:hidden;background:#f4edda;border:1px solid #b9a77e}
+.page{position:relative;overflow:hidden;padding:20px 22px;background-color:#f5efdF;background-image:repeating-radial-gradient(ellipse at 20% 30%,transparent 0 7px,#b9aa7b22 8px 9px,transparent 10px 16px),repeating-linear-gradient(35deg,transparent 0 15px,#b9aa7b12 16px 17px);color:#28372f}
+.page:first-child{border-right:1px solid #c6b994}.page:after{content:"";position:absolute;inset:8px;border:1px solid #bba97755;pointer-events:none}
+.page-top{font:700 9px Georgia,serif;letter-spacing:.1em;color:#526c59;text-align:center;border-bottom:1px solid #b9aa7b;padding-bottom:7px}.page h3{text-align:center;font:700 18px Georgia,serif;letter-spacing:.18em;margin:8px 0 10px;color:#294b39}
+.identity{display:grid;grid-template-columns:100px 1fr;gap:12px}.photo{height:123px;border:1px solid #a99b77;background:linear-gradient(145deg,#d8d1b8,#eee7d2);display:flex;align-items:center;justify-content:center;color:#46614d;font:700 28px Georgia,serif;position:relative}.photo:after{content:"SAMPLE PHOTO";position:absolute;bottom:5px;font:6px Arial;letter-spacing:.1em}
+.data-fields{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}.datum label{display:block;font-size:7px;color:#66766a;text-transform:uppercase;letter-spacing:.07em}.datum strong{display:block;font:700 9px Georgia,serif;margin-top:2px;overflow-wrap:anywhere}.datum.wide{grid-column:1/-1}
+.signature{margin-top:12px;border-bottom:1px solid #687568;height:23px;font:italic 15px "Segoe Script",cursive;color:#344d3c;padding-left:4px}.signature-label{font-size:7px;color:#697568;margin-top:3px;text-transform:uppercase}
+.right-page{display:flex;flex-direction:column}.obs-title{font:700 12px Georgia,serif;letter-spacing:.13em;text-align:center;margin:8px 0 5px}.obs{font:9px Georgia,serif;text-align:center;color:#5e6b5e;line-height:1.4}.stamps{display:flex;justify-content:space-around;gap:5px;margin:19px 0 15px}.stamp{width:68px;height:68px;border:2px solid #8c5948;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:#985e4e;font:700 8px Georgia,serif;transform:rotate(-12deg);outline:1px dashed #a56d5b;outline-offset:-6px}.stamp:nth-child(2){border-color:#607b66;color:#607b66;transform:rotate(8deg)}.stamp:nth-child(3){transform:rotate(-5deg)}
+.mrz{margin-top:auto;background:#e8e0c9;border:1px solid #c7b994;padding:9px 7px;font:12px "Courier New",monospace;letter-spacing:.04em;line-height:1.65;white-space:nowrap;overflow:hidden}.red-note{text-align:center;color:#a33a32;font-size:8px;font-weight:800;letter-spacing:.15em;margin:9px 0 0}
+
+/* 3D EMBOSSED STAMP */
+.stamp-3d-overlay {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-10deg) scale(2.1);
+    width: 290px;
+    height: 290px;
+    z-index: 15;
+    pointer-events: none;
+    opacity: 0;
+    filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.45));
+}
+.stamp-3d-overlay.stamped {
+    animation: slam3D 0.42s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+@keyframes slam3D {
+    0% {
+        opacity: 0;
+        transform: translateY(-50%) rotate(-18deg) scale(2.5) translateZ(160px);
+        filter: drop-shadow(0 38px 28px rgba(0,0,0,0.45));
+    }
+    65% {
+        opacity: 1;
+        transform: translateY(-50%) rotate(-9deg) scale(0.96) translateZ(0px);
+        filter: drop-shadow(0 6px 8px rgba(10,12,48,0.55));
+    }
+    82% {
+        transform: translateY(-50%) rotate(-10.5deg) scale(1.03);
+    }
+    100% {
+        opacity: 0.96;
+        transform: translateY(-50%) rotate(-10deg) scale(1);
+        filter: drop-shadow(2px 6px 10px rgba(8,10,40,0.5));
+    }
+}
+.passport.shake {
+    animation: passShake 0.35s ease;
+}
+@keyframes passShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-3px, 4px) rotate(-0.4deg); }
+    45% { transform: translate(3px, -2px) rotate(0.4deg); }
+    70% { transform: translate(-2px, 2px) rotate(-0.2deg); }
+}
+
+.stamp-toolbar {
+    margin: 12px auto 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f5f7f6;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+.stamp-toolbar input[type="text"] {
+    height: 38px;
+    border: 1px solid #cfd8d3;
+    border-radius: 6px;
+    padding: 0 10px;
+    font: 600 12px "Segoe UI", sans-serif;
+    width: 155px;
+    color: #24312d;
+}
+.stamp-toolbar label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #4f5e57;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.passport-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.disclaimer{font-size:11px;color:#9a4b3f;text-align:center;margin-top:14px}
+footer{background:#0b3d2e;color:#dbe6df;padding:34px 24px 20px}.footer-inner{max-width:1132px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:25px}.footer-inner h4{color:#f0d27b;font-size:12px;margin:0 0 12px}.footer-inner a,.footer-inner p{display:block;color:#c1d1c8;font-size:11px;margin:0 0 9px}.copyright{max-width:1132px;margin:25px auto 0;padding-top:16px;border-top:1px solid #ffffff25;color:#b6c8be;font-size:10px}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.hero{margin-left:24px;margin-right:24px}.footer-inner{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.topbar{padding:0 14px}.toplinks{gap:10px}.header-inner{padding:17px 16px;gap:11px}.emblem{width:46px;height:46px;font-size:22px}.brand h1{font-size:16px}.brand p{font-size:11px}.sample-badge{font-size:9px;padding:6px 8px}.nav-inner{padding:0 16px;gap:20px}.hero{margin:18px 14px;padding:22px 19px;align-items:flex-start;flex-direction:column}.hero h2{font-size:21px}.layout{padding:0 14px}.panel{padding:19px}.form-grid{grid-template-columns:1fr}.steps{gap:6px}.step{font-size:10px;gap:5px}.step .num{width:22px;height:22px}.step-line{min-width:5px}#issued{padding:0 14px}.issued-panel{padding:16px}.passport-stage{min-height:300px;padding:10px 0 20px}.passport{height:300px;width:100%}.page{padding:12px 10px}.page-top{font-size:6px}.page h3{font-size:12px;margin:6px 0}.identity{grid-template-columns:66px 1fr;gap:7px}.photo{height:88px;font-size:19px}.photo:after{font-size:5px}.data-fields{gap:5px 6px}.datum label{font-size:5px}.datum strong{font-size:6.5px}.signature{margin-top:7px;height:17px;font-size:11px}.signature-label{font-size:5px}.obs-title{font-size:9px}.obs{font-size:7px}.stamps{margin:12px 0 9px}.stamp{width:43px;height:43px;font-size:5px;outline-offset:-4px}.mrz{font-size:7px;padding:6px 4px}.red-note{font-size:6px}.footer-inner{grid-template-columns:1fr 1fr;gap:18px}.stamp-3d-overlay{width:170px;height:170px;right:4px}}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body{background:#fff}.topbar,.site-header,nav,.hero,.layout,footer,.issued-panel>h2,.issued-panel>.intro,.passport-actions,.stamp-toolbar,.disclaimer{display:none!important}
+ #issued{display:block!important;margin:0;padding:0}.issued-panel{border:0;padding:0;box-shadow:none}.passport-stage{display:block;min-height:0;padding:0;perspective:none;overflow:visible}
+ .passport{width:100%;height:430px;transform:none!important;filter:none;box-shadow:none}
+ .cover{display:none!important}.spread{position:relative;inset:auto;opacity:1;width:100%;height:430px;box-shadow:none;border:1px solid #777;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+ <div><span class="flag" aria-label="Uganda flag"><i></i><i></i><i></i></span>Republic of Uganda · Official Portal <span style="color:#f1cf72">(sample)</span></div>
+ <div class="toplinks"><a href="#about">About</a><a href="#contact">Contact</a><a href="#help">Help</a></div>
+</div>
+<header class="site-header"><div class="header-inner">
+ <div class="emblem" aria-hidden="true">✦</div>
+ <div class="brand"><h1>Directorate of Citizenship and Immigration Control</h1><p>Ministry of Internal Affairs · Republic of Uganda</p></div>
+ <div class="sample-badge">SAMPLE PORTAL</div>
+</div></header>
+<nav><div class="nav-inner">
+ <a class="active" href="#apply">Passport Services</a><a href="#apply">Apply for Passport</a><a href="#status">Track Application</a><a href="#fees">Fees &amp; Payments</a><a href="#requirements">Requirements</a><a href="#downloads">Downloads</a>
+</div></nav>
+<section class="hero"><div><h2>Apply for a Ugandan Passport</h2><p>Complete the sample application form to preview a fictional passport layout.</p></div><div class="step-pill">STEP 1 OF 3 · PERSONAL DETAILS</div></section>
+<main class="layout" id="apply">
+<section class="panel">
+ <h2 class="panel-heading">Applicant information</h2><p class="subheading">Fields marked with <span class="required">*</span> are required.</p>
+ <div class="steps"><div class="step active"><span class="num">1</span> Personal details</div><div class="step-line"></div><div class="step"><span class="num">2</span> Contact &amp; residence</div><div class="step-line"></div><div class="step"><span class="num">3</span> Review &amp; submit</div></div>
+ <form id="applicationForm">
+  <div class="form-grid">
+   <div class="field"><label for="fullName">FULL NAME <span class="required">*</span></label><input id="fullName" name="fullName" autocomplete="name" required placeholder="Enter full name"></div>
+   <div class="field"><label for="sex">SEX <span class="required">*</span></label><select id="sex" name="sex" required><option value="">Select sex</option><option>Female</option><option>Male</option></select></div>
+   <div class="field"><label for="dob">DATE OF BIRTH <span class="required">*</span></label><input id="dob" name="dob" type="date" required></div>
+   <div class="field"><label for="birthPlace">PLACE OF BIRTH <span class="required">*</span></label><select id="birthPlace" name="birthPlace" required><option value="">Select country</option><option>Uganda</option><option>Kenya</option><option>Tanzania</option><option>Other</option></select></div>
+   <div class="field"><label for="district">DISTRICT / CITY <span class="required">*</span></label><input id="district" name="district" required placeholder="Enter district or city"></div>
+  </div>
+  <div class="form-actions"><button class="btn btn-green" type="submit">Submit Application</button><button class="btn btn-gray" type="reset">Reset</button></div>
+ </form>
+</section>
+<aside id="status">
+ <div class="status-card"><h3>Current status</h3>
+  <div class="status-row"><span>Application</span><strong id="appNumber">—</strong></div>
+  <div class="status-row"><span>Step</span><strong>1 of 3</strong></div>
+  <div class="status-row"><span>Status</span><strong><span class="status-badge" id="statusBadge">Not submitted</span></strong></div>
+  <div class="status-row"><span>Processing time</span><strong>10 working days</strong></div>
+ </div>
+ <div class="info-item" id="requirements"><div class="info-icon">▤</div><div><strong>Required documents</strong><p>Identity and supporting documents (demo information).</p></div></div>
+ <div class="info-item" id="fees"><div class="info-icon">₤</div><div><strong>Application fee</strong><p>UGX 120,000 · illustrative only</p></div></div>
+ <div class="info-item"><div class="info-icon">⌖</div><div><strong>Collection</strong><p>DCIC Office, Kampala · fictional demo details</p></div></div>
+</aside>
+</main>
+<section id="issued">
+ <div class="issued-panel"><h2>Issued Document (sample)</h2><p class="intro">This is a fictional visual preview only. No application is submitted and no passport is issued.</p>
+  <div class="passport-stage"><div class="passport" id="passport">
+   <div class="spread">
+    <div class="page">
+     <div class="page-top">EAST AFRICAN COMMUNITY &nbsp; / &nbsp; P · UGA</div><h3>PASSPORT</h3>
+     <div class="identity"><div class="photo" id="photoInitials">UG</div><div class="data-fields">
+      <div class="datum wide"><label>Surname</label><strong id="pSurname">—</strong></div>
+      <div class="datum wide"><label>Given names</label><strong id="pGiven">—</strong></div>
+      <div class="datum"><label>Nationality</label><strong>UGANDAN</strong></div>
+      <div class="datum"><label>Date of birth</label><strong id="pDob">—</strong></div>
+      <div class="datum"><label>Sex</label><strong id="pSex">—</strong></div>
+      <div class="datum"><label>Place of birth</label><strong id="pBirth">—</strong></div>
+      <div class="datum"><label>Date of issue</label><strong id="pIssue">—</strong></div>
+      <div class="datum"><label>Date of expiry</label><strong id="pExpiry">—</strong></div>
+      <div class="datum wide"><label>Passport No.</label><strong id="pNumber">—</strong></div>
+      <div class="datum wide"><label>Authority</label><strong>MINISTRY OF INTERNAL AFFAIRS</strong></div>
+     </div></div>
+     <div class="signature" id="pSignature">—</div><div class="signature-label">Holder's signature</div>
+    </div>
+    <div class="page right-page">
+     <div class="page-top">REPUBLIC OF UGANDA &nbsp; · &nbsp; SAMPLE</div><div class="obs-title">OBSERVATIONS</div><div class="obs">THIS PAGE IS PART OF A FICTIONAL<br>DEMONSTRATION DOCUMENT.</div>
+     <div class="stamps"><div class="stamp">ENTRY<br>KAMPALA</div><div class="stamp">VISA<br>OK</div><div class="stamp">EXIT<br>ENTEBBE</div></div>
+     <div class="mrz"><div id="mrz1">P&lt;UGA</div><div id="mrz2">UG00000004UGA</div></div>
+     <div class="red-note">SAMPLE • NOT A REAL DOCUMENT</div>
+    </div>
+
+    <!-- 3D STAMP SVG OVERLAY -->
+    <div class="stamp-3d-overlay" id="stamp3d">
+      <svg viewBox="0 0 320 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="ringGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#4e58d6"/>
+            <stop offset="55%" stop-color="#292f9e"/>
+            <stop offset="100%" stop-color="#14185e"/>
+          </radialGradient>
+          <filter id="bevel3d" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur"/>
+            <feSpecularLighting in="blur" surfaceScale="5" specularConstant="0.85" specularExponent="20" lighting-color="#b5beff" result="specOut">
+              <fePointLight x="-80" y="-100" z="180"/>
+            </feSpecularLighting>
+            <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specOut"/>
+            <feComposite in="SourceGraphic" in2="specOut" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0" result="litPaint"/>
+            <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#090b30" flood-opacity="0.65"/>
+          </filter>
+          <path id="topArc" d="M 48,160 A 112,112 0 1,1 272,160"/>
+          <path id="bottomArc" d="M 38,160 A 122,122 0 0,0 282,160"/>
+        </defs>
+
+        <g filter="url(#bevel3d)">
+          <!-- Subtle transparent disk inside -->
+          <circle cx="160" cy="160" r="144" fill="rgba(40,46,155,0.06)"/>
+          <!-- Outer 3D thick ring -->
+          <circle cx="160" cy="160" r="144" fill="none" stroke="url(#ringGrad)" stroke-width="14"/>
+          <circle cx="160" cy="160" r="144" fill="none" stroke="#6d76ed" stroke-width="2" stroke-opacity="0.5"/>
+          <!-- Inner 3D ring -->
+          <circle cx="160" cy="160" r="102" fill="none" stroke="url(#ringGrad)" stroke-width="7"/>
+          <circle cx="160" cy="160" r="102" fill="none" stroke="#858dff" stroke-width="1.2" stroke-opacity="0.45"/>
+
+          <!-- Curved top text -->
+          <text font-family="Arial Black, Arial, sans-serif" font-size="24" font-weight="900" fill="url(#ringGrad)" letter-spacing="2.2">
+            <textPath href="#topArc" startOffset="50%" text-anchor="middle" id="svgTopText">DCIC - UGANDA</textPath>
+          </text>
+
+          <!-- Curved bottom text -->
+          <text font-family="Arial Black, Arial, sans-serif" font-size="18.5" font-weight="900" fill="url(#ringGrad)" letter-spacing="1.2">
+            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle" id="svgBottomText">REPUBLIC OF INTERNAL AFFAIRS</textPath>
+          </text>
+
+          <!-- Center 3D lines -->
+          <text x="160" y="132" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="29" font-weight="900" fill="url(#ringGrad)" id="svgLine1">УГАНДА</text>
+          <text x="160" y="169" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="28" font-weight="900" fill="url(#ringGrad)" id="svgLine2">ФУНДУК</text>
+          <text x="160" y="206" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="25" font-weight="900" fill="url(#ringGrad)" id="svgLine3">ИВАНОВИЧ</text>
+        </g>
+      </svg>
+    </div>
+   </div>
+   <div class="cover"><div class="seal">✦</div><div class="country">UGANDA</div><div class="pass-title">PASSPORT · PASSEPORT</div><div class="cover-hint">CLICK TO OPEN · SAMPLE ONLY</div></div>
+  </div></div>
+
+  <div class="stamp-toolbar">
+    <label>Центр:
+      <input type="text" id="stCenter1" value="УГАНДА">
+      <input type="text" id="stCenter2" value="ФУНДУК">
+      <input type="text" id="stCenter3" value="ИВАНОВИЧ">
+    </label>
+    <label>Верх: <input type="text" id="stTop" value="DCIC - UGANDA"></label>
+    <label>Низ: <input type="text" id="stBottom" value="REPUBLIC OF INTERNAL AFFAIRS"></label>
+  </div>
+
+  <div class="passport-actions">
+    <button type="button" class="btn btn-gold" id="togglePassport">Open passport</button>
+    <button type="button" class="btn btn-blue" id="apply3dStamp">Поставить 3D штамп</button>
+    <button type="button" class="btn btn-gray" id="clear3dStamp">Убрать штамп</button>
+    <button type="button" class="btn btn-gray" id="printPassport">Print</button>
+  </div>
+  <p class="disclaimer">DEMO ONLY — NOT VALID FOR TRAVEL, IDENTIFICATION OR OFFICIAL USE.</p>
+ </div>
+</section>
+<footer id="about"><div class="footer-inner">
+ <div><h4>Directorate of Citizenship and Immigration Control</h4><p>A fictional portal concept created for humour and interface demonstration.</p></div>
+ <div><h4>Services</h4><a href="#apply">Passport services</a><a href="#requirements">Requirements</a><a href="#downloads">Downloads</a></div>
+ <div><h4>Information</h4><a href="#fees">Fees &amp; payments</a><a href="#status">Track application</a><a href="#help">Help centre</a></div>
+ <div id="contact"><h4>Contact</h4><a href="#contact">Contact information</a><a href="#about">About this demo</a></div>
+</div><div class="copyright">Demo page. Not an official government website.</div></footer>
+<script>
+(() => {
+ const form=document.getElementById('applicationForm');
+ const passport=document.getElementById('passport');
+ const toggle=document.getElementById('togglePassport');
+ const issued=document.getElementById('issued');
+ const stamp3d=document.getElementById('stamp3d');
+ let isOpen=false;
+ const pad=(s,n)=>String(s).toUpperCase().replace(/[^A-Z0-9<]/g,'<').slice(0,n).padEnd(n,'<');
+ const dateDMY=(date)=>{const d=new Date(date+'T00:00:00');return Number.isNaN(d.getTime())?'':String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+String(d.getFullYear()).slice(-2)};
+ const displayDate=(d)=>d.toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});
+ const setText=(id,value)=>document.getElementById(id).textContent=value;
+ function openPassport(open){isOpen=open;passport.classList.toggle('open',open);toggle.textContent=open?'Close passport':'Open passport'}
+ toggle.addEventListener('click',()=>openPassport(!isOpen));
+ passport.addEventListener('click',()=>openPassport(!isOpen));
+ document.getElementById('printPassport').addEventListener('click',()=>{openPassport(true);window.print()});
+
+ function updateStampText(){
+   document.getElementById('svgLine1').textContent=document.getElementById('stCenter1').value.trim().toUpperCase();
+   document.getElementById('svgLine2').textContent=document.getElementById('stCenter2').value.trim().toUpperCase();
+   document.getElementById('svgLine3').textContent=document.getElementById('stCenter3').value.trim().toUpperCase();
+   document.getElementById('svgTopText').textContent=document.getElementById('stTop').value.trim().toUpperCase();
+   document.getElementById('svgBottomText').textContent=document.getElementById('stBottom').value.trim().toUpperCase();
+ }
+ ['stCenter1','stCenter2','stCenter3','stTop','stBottom'].forEach(id=>{
+   document.getElementById(id).addEventListener('input',updateStampText);
+ });
+
+ document.getElementById('apply3dStamp').addEventListener('click',()=>{
+   openPassport(true);
+   updateStampText();
+   stamp3d.classList.remove('stamped');
+   passport.classList.remove('shake');
+   void stamp3d.offsetWidth;
+   stamp3d.classList.add('stamped');
+   setTimeout(()=>{
+     passport.classList.add('shake');
+   },240);
+ });
+ document.getElementById('clear3dStamp').addEventListener('click',()=>{
+   stamp3d.classList.remove('stamped');
+   passport.classList.remove('shake');
+ });
+
+ form.addEventListener('reset',()=>{setTimeout(()=>{issued.classList.remove('visible');setText('appNumber','—');setText('statusBadge','Not submitted');document.getElementById('statusBadge').style.background='#fff2cf';document.getElementById('statusBadge').style.color='#946600';openPassport(false);stamp3d.classList.remove('stamped')},0)});
+ form.addEventListener('submit',(event)=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const full=document.getElementById('fullName').value.trim().replace(/\s+/g,' ');
+  const parts=full.split(' '),surname=parts.pop(),given=parts.join(' ')||surname;
+  const sex=document.getElementById('sex').value;
+  const dob=document.getElementById('dob').value;
+  const birth=document.getElementById('birthPlace').value+', '+document.getElementById('district').value.trim();
+  const now=new Date(),expiry=new Date(now);expiry.setFullYear(expiry.getFullYear()+10);
+  const issue=displayDate(now),expires=displayDate(expiry);
+  const number='UG'+String(Math.floor(Math.random()*10000000)).padStart(7,'0');
+  setText('appNumber',number);setText('statusBadge','Approved');
+  document.getElementById('statusBadge').style.background='#dff3e6';document.getElementById('statusBadge').style.color='#17663b';
+  setText('pSurname',surname.toUpperCase());setText('pGiven',given.toUpperCase());
+  setText('pDob',displayDate(new Date(dob+'T00:00:00')));setText('pSex',sex==='Female'?'F':'M');
+  setText('pBirth',birth.toUpperCase());setText('pIssue',issue);setText('pExpiry',expires);setText('pNumber',number);
+  setText('pSignature',given+' '+surname);
+  setText('photoInitials',(given[0]||'U')+surname[0]).toUpperCase();
+  const line1=pad('P<UGA'+surname.toUpperCase()+'<<'+given.toUpperCase(),44);
+  const line2=pad(number+'4UGA'+dateDMY(dob)+(sex==='Female'?'F':'M')+dateDMY(expiry.getFullYear()+'-'+String(expiry.getMonth()+1).padStart(2,'0')+'-'+String(expiry.getDate()).padStart(2,'0')),44);
+  setText('mrz1',line1);setText('mrz2',line2);
+  issued.classList.add('visible');openPassport(false);stamp3d.classList.remove('stamped');
+  issued.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+})();
+</script>
+</body>
+</html>
